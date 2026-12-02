@@ -14,6 +14,10 @@ inputs:
     description: Number of screens
     required: false
     default: "1"
+  display-mode:
+    description: Display mode (fullscreen will run at 30Hz)
+    required: false
+    default: "default"
   icon-base64:
     description: Icon base64 png
     required: true
@@ -49,6 +53,12 @@ runs:
         key: 'screensCount'
         value: ${{ inputs.screens-count }}
         type: 'number'
+    - uses: maxgfr/github-change-json@main
+      with:
+        path: ./lizard.json
+        key: 'displayMode'
+        value: ${{ inputs.display-mode }}
+        type: 'string'
     - uses: actions/download-artifact@v4
       with:
         name: ${{ inputs.src-artifact }}

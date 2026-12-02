@@ -34,7 +34,7 @@ function createWindows() {
 function getBrowserWindowOptions(screenIndex, display) {
     let { x, y, width, height } = display.workArea;
 
-    if (screenIndex === 0) {
+    if (screenIndex === 0 || lizardConfig.displayMode === "fullscreen") {
         return { autoHideMenuBar: true, maximizable: false, fullscreen: true, x, y };
     }
     y -= 1;
