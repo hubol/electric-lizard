@@ -22,6 +22,9 @@ function createWindows() {
         window.loadURL(`file://${path.join(__dirname, "app/index.html")}?screenIndex=${screenIndex}`);
 
         window.on("closed", () => app.quit());
+        if (screenIndex === 0) {
+            window.focus();
+        }
     }
 }
 
