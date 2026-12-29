@@ -14,6 +14,7 @@ function parseInt(string) {
 
 function createWindows() {
     const displays = electron.screen.getAllDisplays();
+    const windows = []
 
     for (let screenIndex = 0; screenIndex < parseInt(lizardConfig.screensCount) ?? 1; screenIndex++) {
         const display = displays[screenIndex] ?? displays[displays.length - 1];
@@ -22,10 +23,10 @@ function createWindows() {
         window.loadURL(`file://${path.join(__dirname, "app/index.html")}?screenIndex=${screenIndex}`);
 
         window.on("closed", () => app.quit());
-        if (screenIndex === 0) {
-            window.focus();
-        }
+        windows.push(window);
     }
+
+    windows[0].focus();
 }
 
 /**
